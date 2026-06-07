@@ -1,0 +1,199 @@
+/* The Minutes: reading site. Typography only, no images, no external resources. */
+
+:root {
+  --paper: #f5f0e4;
+  --paper-deep: #ede6d4;
+  --ink: #211d17;
+  --ink-soft: #4f4639;
+  --date-old: #6b5233;
+  --date-new: #8d1f2c;
+  --rule: #d6cab2;
+  --memo-paper: #efe8d6;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+}
+
+main {
+  max-width: 33.5em;
+  margin: 0 auto;
+  padding: 3.5rem 1.4rem 5rem;
+}
+
+/* Site chrome */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-deep);
+}
+
+.site-nav ul {
+  max-width: 33.5em;
+  margin: 0 auto;
+  padding: 0.7rem 1.4rem;
+  list-style: none;
+  display: flex;
+  gap: 1.6rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+}
+
+.site-nav a { color: var(--ink-soft); text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus { color: var(--date-new); text-decoration: underline; }
+.site-nav .nav-title { margin-right: auto; }
+.site-nav .nav-title a { color: var(--ink); letter-spacing: 0.2em; }
+
+a { color: var(--date-old); }
+a:hover, a:focus { color: var(--date-new); }
+a:focus-visible { outline: 2px solid var(--date-new); outline-offset: 2px; }
+
+/* Title page */
+
+.book-title {
+  margin: 3.2rem 0 0.4rem;
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.book-subtitle {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+
+.book-meta {
+  text-align: center;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+  margin: 0 0 3rem;
+  font-size: 0.95rem;
+}
+
+hr.seal {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  width: 7rem;
+  margin: 2.6rem auto;
+}
+
+/* Frame memoranda */
+
+.memo {
+  background: var(--memo-paper);
+  border: 1px solid var(--rule);
+  padding: 1.6rem 1.8rem;
+  margin: 2.4rem 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.memo-head {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-align: center;
+  margin: 0 0 0.2rem;
+  font-size: 1.02rem;
+}
+
+.memo-sub {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--ink-soft);
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+
+.memo-year {
+  text-align: center;
+  font-weight: bold;
+  margin: 0 0 1.2rem;
+}
+
+/* The diary */
+
+.part-title {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 2.8rem 0 0.3rem;
+  scroll-margin-top: 4.2rem;
+}
+
+hr.seal.part-break {
+  margin: 4.5rem auto;
+}
+
+.part-span {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 3rem;
+}
+
+article.entry { margin: 0 0 4.2rem; }
+
+article.entry + article.entry::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  border-top: 1px solid var(--rule);
+  margin: 0 auto 4.2rem;
+}
+
+h2.dateline {
+  font-weight: 700;
+  font-size: 1.06rem;
+  margin: 0 0 1.3rem;
+}
+
+h2.dateline.old {
+  color: var(--date-old);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+h2.dateline.new {
+  color: var(--date-new);
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.22em;
+}
+
+article.entry p { margin: 0 0 1.05rem; text-align: justify; hyphens: auto; }
+
+/* Page footer navigation */
+
+.pager {
+  border-top: 1px solid var(--rule);
+  margin-top: 4rem;
+  padding-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+}
+
+.pager a { text-decoration: none; }
+.pager a:hover, .pager a:focus { text-decoration: underline; }
